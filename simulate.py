@@ -10,11 +10,7 @@ def simulate(hmm, readings, seed):
     rng = np.random.default_rng(seed = seed)
     possible_states = ["quiet", "agitated"]
 
-    agitated_to_quiet = hmm.transition_prob["agitated"][0]
-    quiet_to_agitated = hmm.transition_prob["quiet"][1]
-    prob_quiet = agitated_to_quiet/(agitated_to_quiet + quiet_to_agitated)
-    prob_agitated = 1 - prob_quiet
-    state = rng.choice(a = possible_states,  p = [prob_quiet, prob_agitated])
+    state = rng.choice(a = possible_states,  p = hmm.stationary_probs())
 
     for x in range(readings):
 
