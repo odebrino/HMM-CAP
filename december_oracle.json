@@ -1,0 +1,11 @@
+{
+  "seed": 20261208,
+  "replications": 128,
+  "warmup": 100,
+  "scored": 500,
+  "quiet_probability": 0.5,
+  "mean": 0,
+  "quiet_variance": 1,
+  "persistence": [0, 0.3, 0.7, 0.95],
+  "variance_ratios": [1, 9]
+}
